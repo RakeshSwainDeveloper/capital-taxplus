@@ -1,0 +1,608 @@
+/* ================= General Styles ================= */
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: bold;
+}
+
+section {
+    padding: 60px 0;
+}
+
+/* ================= Hero Section ================= */
+.hero {
+    position: relative;
+    background: url('../../../public/images/OTHERHERO.jpg') no-repeat center center/cover;
+    min-height: 50vh;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(12, 27, 58, 0.6), rgba(0, 123, 255, 0.4));
+    backdrop-filter: blur(4px);
+    z-index: 1;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #ffffff, #dbeafe);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 20px rgba(0, 123, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 30px 50px;
+    display: inline-block;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    animation: floatIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes floatIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= About Info Section ================= */
+.section-title {
+    margin-bottom: 20px;
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #1e3a8a, #007bff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.about-info-image {
+    width: 80%;
+    max-width: 480px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 24px;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 15px 40px rgba(0, 123, 255, 0.15);
+    transition: transform 0.5s ease;
+    animation: floatImage 4s ease-in-out infinite, glowingBorder 3s infinite alternate;
+    border: 3px solid transparent;
+}
+
+@keyframes glowingBorder {
+    0% {
+        border-color: rgba(0, 123, 255, 0.2);
+    }
+
+    100% {
+        border-color: rgba(0, 123, 255, 0.5);
+        box-shadow: 0 15px 40px rgba(0, 123, 255, 0.25);
+    }
+}
+
+@keyframes floatImage {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.container p {
+    color: #4a5568;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* .d-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.d-flex .text-center {
+    margin-right: 30px;
+}
+
+.d-flex h3 {
+    font-size: 2.5rem;
+    color: #003b83;
+}
+
+.d-flex p {
+    color: #777;
+} */
+
+/* About Read More Section */
+.about-more {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-more.open {
+    max-height: 1400px;
+    opacity: 1;
+    margin-top: 15px;
+}
+
+.read-more-btn {
+    background: linear-gradient(135deg, #007bff, #00b4ff);
+    color: #fff;
+    border: none;
+    padding: 10px 28px;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    margin-top: 10px;
+}
+
+.read-more-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4);
+    background: linear-gradient(135deg, #0056b3, #0099ff);
+}
+
+.stats-box {
+    justify-content: flex-start !important;
+    gap: 2rem !important;
+    margin-top: 2rem !important;
+}
+
+.stats-box .text-start {
+    background: #f8fafc;
+    padding: 20px 25px;
+    border-radius: 16px;
+    border-left: 4px solid #007bff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease;
+}
+
+.stats-box .text-start:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.1);
+}
+
+.stats-box .text-start p {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.stats-box .text-primary {
+    color: #007bff !important;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+    background: linear-gradient(90deg, #0056b3, #00c2ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ================= Vision & Mission Section ================= */
+.vision-mission-wrapper {
+    position: relative;
+    overflow: hidden;
+    background-color: #f8fafc;
+}
+
+.vision-mission-bg {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to right, rgba(0, 59, 131, 0.95) 45%, rgba(0, 123, 255, 0.7)),
+        url('../../../public/images/about-hand.png') right center / cover no-repeat;
+    min-height: 600px;
+}
+
+.vision-mission-bg .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(12, 27, 58, 0.3);
+}
+
+.section-header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.sub-title {
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    color: #93c5fd;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.main-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #fff;
+    margin-top: 10px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ================= Video Thumbnail ================= */
+.video-thumbnail {
+    position: relative;
+    display: inline-block;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    border: 4px solid rgba(255, 255, 255, 0.1);
+}
+
+.video-thumbnail img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.5s ease;
+}
+
+.video-thumbnail:hover img {
+    transform: scale(1.05);
+}
+
+/* ================= Vision / Mission Cards ================= */
+.vm-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    color: #333;
+    border-radius: 16px;
+    padding: 35px 25px;
+    text-align: left;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border-top: 5px solid #007bff;
+    height: 100%;
+}
+
+.vm-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.vm-card:nth-child(2) {
+    border-top-color: #22c55e;
+}
+
+/* Success green */
+
+.vm-card .icon-box {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #0056b3, #00c2ff);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+.vm-card h5 {
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #1e3a8a;
+}
+
+.vm-card p {
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ================= Team Section ================= */
+.team-section {
+    background-color: #ffffff;
+    padding: 100px 0;
+}
+
+.team-section .section-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 50px;
+    background: linear-gradient(90deg, #1e3a8a, #007bff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+}
+
+.team-section .col-md-6 {
+    text-align: center;
+    background: #f8fafc;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.team-section .col-md-6:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 123, 255, 0.12);
+}
+
+.team-section img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 25px;
+    padding: 5px;
+    background: linear-gradient(135deg, #007bff, #00c2ff);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.25);
+    transition: transform 0.4s ease;
+}
+
+.team-section .col-md-6:hover img {
+    transform: scale(1.05) rotate(5deg);
+}
+
+.team-section h6 {
+    font-size: 1.5rem;
+    margin-bottom: 2px;
+    font-weight: 800;
+    color: #1a202c;
+}
+
+.team-section .role-text {
+    color: #007bff;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.team-section .bio-text p {
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* CTA Section */
+.cta {
+    background-color: #003b83;
+    color: white;
+    padding: 20px 30px;
+}
+
+.cta-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.cta-image img {
+    max-width: 150px;
+    /* adjust size */
+    height: auto;
+    border-radius: 12px;
+}
+
+.cta-text {
+    flex: 1;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.cta-text h2 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.cta-button a {
+    background-color: #fff;
+    color: #003b83;
+    padding: 10px 30px;
+    border-radius: 30px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.cta-button a:hover {
+    background-color: #69aaf0;
+    color: white;
+}
+
+
+
+/* ================= Responsive Styles ================= */
+
+/* Large Tablets (max-width: 992px) */
+@media (max-width: 992px) {
+    .hero {
+        height: 300px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .d-flex {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-info-image {
+        width: 70%;
+        margin-bottom: 20px;
+    }
+
+    .vision-mission-bg {
+        background: linear-gradient(to bottom, #003b83 50%, transparent 50%),
+            url('../../../public/images/about-hand.png') center center / cover no-repeat;
+        flex-direction: column;
+        min-height: 500px;
+    }
+
+    .vm-card {
+        margin-bottom: 20px;
+    }
+}
+
+/* Tablets & Mobiles (max-width: 768px) */
+@media (max-width: 768px) {
+    section {
+        padding: 40px 0;
+    }
+
+    .hero {
+        height: 250px;
+        padding: 0 15px;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .section-title {
+        text-align: center;
+    }
+
+    .d-flex {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .d-flex h3 {
+        font-size: 2rem;
+    }
+
+    .vision-mission-bg {
+        min-height: 400px;
+        text-align: center;
+        background-position: center;
+    }
+
+    .main-title {
+        font-size: 1.5rem;
+    }
+
+    .team-section img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .cta h2 {
+        font-size: 1.2rem;
+    }
+
+    .cta a {
+        padding: 8px 24px;
+        font-size: 0.9rem;
+    }
+
+    .cta-flex {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cta-button {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .cta-image {
+        margin-bottom: 20px;
+    }
+}
+
+/* Small Mobiles (max-width: 576px) */
+@media (max-width: 576px) {
+    .hero {
+        height: 200px;
+    }
+
+    .hero h1 {
+        font-size: 1.4rem;
+    }
+
+    .about-info-image {
+        width: 90%;
+    }
+
+    .d-flex h3 {
+        font-size: 1.5rem;
+    }
+
+    .vm-card {
+        padding: 20px 15px;
+    }
+
+    .team-section img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .cta h2 {
+        font-size: 1.4rem;
+    }
+
+    .cta a {
+        padding: 8px 20px;
+        font-size: 0.85rem;
+    }
+}
